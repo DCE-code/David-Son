@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David & Sons Logistics | Enterprise Haulage & Industrial Transport</title>
+    <style>
+        :root {
+            --primary: #0b132b;
+            --secondary: #1c2541;
+            --accent: #ff6b35;
+            --text-light: #f8f9fa;
+            --text-muted: #8d99ae;
+            --border: #3a506b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--primary);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Utility Bar */
+        .top-bar {
+            background: #060913;
+            padding: 8px 5%;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+        }
+        .top-bar span { color: var(--text-muted); margin-right: 20px; }
+        .top-bar strong { color: var(--accent); }
+
+        /* Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(11, 19, 43, 0.95);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+        .logo span { color: var(--accent); }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav a:hover { color: var(--accent); }
+
+        .btn-quote {
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: opacity 0.3s;
+        }
+        .btn-quote:hover { opacity: 0.9; }
+
+        /* Hero Section with Background Video */
+        .hero {
+            position: relative;
+            height: 95vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(11,19,43,0.75), rgba(11,19,43,0.9));
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 650px;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+        }
+
+        /* Tracking Widget Box */
+        .tracking-box {
+            background: var(--secondary);
+            padding: 20px;
+            border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .tracking-box input {
+            flex: 1;
+            padding: 15px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .tracking-box button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .tracking-box button:hover { background: #e05a2b; }
+
+        #trackingResult {
+            margin-top: 15px;
+            background: var(--secondary);
+            padding: 15px;
+            border-radius: 6px;
+            max-width: 600px;
+            width: 100%;
+            text-align: left;
+            border-left: 4px solid var(--accent);
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        /* Stats Section */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding: 60px 5%;
+            background: var(--secondary);
+            border-bottom: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .stat-item h2 {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Section Headings */
+        .section-header {
+            text-align: center;
+            padding: 80px 5% 40px 5%;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Layout Containers */
+        .container {
+            padding: 0 5% 80px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--secondary);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card-img {
+            height: 220px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-body {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-body h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .card-body p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .specs-table {
+            width: 100%;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+            border-collapse: collapse;
+        }
+
+        .specs-table tr td {
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(58, 80, 107, 0.4);
+        }
+
+        .specs-table tr td:first-child { color: var(--text-muted); font-weight: 600; }
+        .specs-table tr td:last-child { text-align: right; color: #fff; font-weight: 700; }
+
+        .badge {
+            display: inline-block;
+            background: rgba(40, 167, 69, 0.15);
+            color: #28a745;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            border: 1px solid rgba(40, 167, 69, 0.3);
+        }
+
+        .btn-outline {
+            display: block;
+            text-align: center;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            padding: 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+        .btn-outline:hover { background: var(--accent); color: #fff; }
+
+        /* Quote Form Section */
+        .quote-section {
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            padding: 80px 5%;
+        }
+
+        .quote-form {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .quote-form input, .quote-form select, .quote-form textarea {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .quote-form textarea {
+            grid-column: span 2;
+            resize: vertical;
+            height: 120px;
+        }
+
+        .quote-form button {
+            grid-column: span 2;
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+        .quote-form button:hover { opacity: 0.9; }
+
+        /* Footer */
+        footer {
+            background: #060913;
+            padding: 40px 5%;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav { display: none; }
+            .quote-form { grid-template-columns: 1fr; }
+            .quote-form textarea, .quote-form button { grid-column: span 1; }
+            .tracking-box { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Utility Bar -->
+    <div class="top-bar">
+        <div>
+            <span>Emergency Dispatch: <strong>+234 800 DAVID LOG</strong></span>
+            <span>Email: <strong>ops@davidandsonslogistics.com</strong></span>
+        </div>
+        <div>
+            <span>ISO 9001:2015 Certified Fleet</span>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header>
+        <a href="#home" class="logo">DAVID & SONS <span>LOGISTICS</span></a>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#fleet">Fleet</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#coverage">Corridors</a></li>
+                <li><a href="#safety">Safety</a></li>
+            </ul>
+        </nav>
+        <a href="#quote" class="btn-quote">Request a Quote</a>
+    </header>
+
+    <!-- Hero Section with Background Video -->
+    <section class="hero" id="home">
+        <!-- Cinematic looping highway/truck haulage background video -->
+        <video autoplay muted loop playsinline class="hero-video">
+            <source src="18372583-uhd_3840_2160_30fps.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+        </video>
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <h1>Moving Industry. Connecting Nigeria.</h1>
+            <p>Heavy-duty, fleet-owned industrial transportation engineered for large manufacturing corporations, importers, and bulk distributors.</p>
+            
+            <!-- Live Tracking Box -->
+            <div class="tracking-box">
+                <input type="text" id="shipmentInput" placeholder="Enter Shipment ID (e.g. TRK-20481)">
+                <button onclick="trackShipment()">Track Cargo</button>
+            </div>
+            <div id="trackingResult"></div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-grid">
+        <div class="stat-item">
+            <h2>120+</h2>
+            <p>Heavy-Duty Fleet Trucks</p>
+        </div>
+        <div class="stat-item">
+            <h2>1.2M</h2>
+            <p>Tons Transported Safely</p>
+        </div>
+        <div class="stat-item">
+            <h2>36</h2>
+            <p>States & Corridors Covered</p>
+        </div>
+        <div class="stat-item">
+            <h2>99.4%</h2>
+            <p>On-Time Delivery Rate</p>
+        </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <div id="fleet" class="section-header">
+        <h2>Enterprise Fleet Specifications</h2>
+        <p>All assets are fully owned, regularly serviced, and telematics-tracked in real-time.</p>
+    </div>
+    <div class="container">
+        <div class="grid-3">
+            
+            <!-- Flatbed -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="card-body">
+                    <span class="badge">&#9679; Ready for Dispatch</span>
+                    <h3>Heavy Flatbed Trailer</h3>
+                    <p>Designed for oversized industrial cargo, construction materials, steel coils, and palletized manufacturing inputs.</p>
+                    <table class="specs-table">
+                        <tr><td>Payload Capacity</td><td>35 - 45 Tons</td></tr>
+                        <tr><td>Bed Length</td><td>12.5 Meters</td></tr>
+                        <tr><td>Axle Config</td><td>Tri-Axle / Heavy Duty</td></tr>
+                    </table>
+                    <a href="#quote" class="btn-outline">Deploy This Truck</a>
+                </div>
+            </div>
+
+            <!-- Boxed Cargo -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="card-body">
+                    <span class="badge">&#9679; Ready for Dispatch</span>
+                    <h3>Boxed Cargo Trailer</h3>
+                    <p>Weather-sealed containment trailers optimized for FMCG, food processing items, and electronics.</p>
+                    <table class="specs-table">
+                        <tr><td>Payload Capacity</td><td>30 - 40 Tons</td></tr>
+                        <tr><td>Volume</td><td>85 Cubic Meters</td></tr>
+                        <tr><td>Security</td><td>GPS Lock + Dual Seals</td></tr>
+                    </table>
+                    <a href="#quote" class="btn-outline">Deploy This Truck</a>
+                </div>
+            </div>
+
+            <!-- Tanker -->
+            <div class="card">
+                <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="card-body">
+                    <span class="badge" style="color:#ffc107; border-color:rgba(255,193,7,0.3); background:rgba(255,193,7,0.15);">&#9679; Limited Availability</span>
+                    <h3>Bulk Liquid / Fuel Tanker</h3>
+                    <p>Compartmentalized aluminum/steel tanks built for bulk chemical, petroleum, and liquid food-grade transport.</p>
+                    <table class="specs-table">
+                        <tr><td>Volume</td><td>45,000 Liters</td></tr>
+                        <tr><td>Chambers</td><td>Multi-Chambered</td></tr>
+                        <tr><td>Compliance</td><td>HAZMAT Certified</td></tr>
+                    </table>
+                    <a href="#quote" class="btn-outline">Deploy This Truck</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <div id="services" class="section-header">
+        <h2>Industrial Haulage Solutions</h2>
+        <p>End-to-end supply chain execution engineered for strict schedule adherence across Nigeria.</p>
+    </div>
+    <div class="container">
+        <div class="grid-3">
+            <div class="card" style="padding: 30px;">
+                <h3 style="color:var(--accent); margin-bottom:15px;">🚛 Full-Truckload (FTL)</h3>
+                <p>Exclusive use of heavy-duty fleet trucks for direct, uninterrupted transit from manufacturing facilities or ports to regional hubs.</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="color:var(--accent); margin-bottom:15px;">🏭 Dedicated Fleet Management</h3>
+                <p>A customized pool of trucks and certified drivers assigned exclusively to your manufacturing plant or industrial operation.</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="color:var(--accent); margin-bottom:15px;">🌐 Interstate Corridors</h3>
+                <p>Seamless long-distance freight movement connecting Apapa/Tin Can ports and industrial zones to northern and eastern markets.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corridors Section -->
+    <div id="coverage" class="section-header">
+        <h2>Primary Transit Corridors</h2>
+        <p>Mastering major trade routes across Nigerian interstate highways.</p>
+    </div>
+    <div class="container">
+        <div class="grid-3">
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">Northern Gateway</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Lagos &rarr; Ibadan &rarr; Ilorin &rarr; Abuja</p>
+                <p><strong>Transit Time:</strong> 36 - 48 Hours</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">Eastern Industrial Artery</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Lagos &rarr; Benin &rarr; Onitsha &rarr; Enugu</p>
+                <p><strong>Transit Time:</strong> 28 - 36 Hours</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">Western Regional Loop</h3>
+                <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;">Ibadan &rarr; Abeokuta &rarr; Lagos Port</p>
+                <p><strong>Transit Time:</strong> 8 - 14 Hours</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Safety Section -->
+    <div id="safety" class="section-header">
+        <h2>Uncompromising Safety & HSE</h2>
+        <p>Protecting high-value industrial inventory through rigorous standards.</p>
+    </div>
+    <div class="container">
+        <div class="grid-3">
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">Driver Vetting</h3>
+                <p>100% background-checked, medically screened, and defensive driving certified professionals.</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">24/7 Telematics</h3>
+                <p>Dual-redundant GPS tracking monitoring speed, route deviations, and security checkpoints live.</p>
+            </div>
+            <div class="card" style="padding: 30px;">
+                <h3 style="margin-bottom: 10px;">Cargo Insurance</h3>
+                <p>Fully backed transit insurance policies offering complete peace of mind for corporate managers.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quote / RFQ Section -->
+    <div class="quote-section" id="quote">
+        <div class="section-header" style="padding: 0 0 40px 0;">
+            <h2>Request a Corporate Rate Quote</h2>
+            <p>Submit your route specifications and tonnage requirements for a rapid B2B proposal.</p>
+        </div>
+        <form class="quote-form" onsubmit="submitQuote(event)">
+            <input type="text" placeholder="Company Name" required>
+            <input type="text" placeholder="Contact Person & Title" required>
+            <input type="email" placeholder="Corporate Email Address" required>
+            <input type="tel" placeholder="Phone Number" required>
+            <select required>
+                <option value="" disabled selected>Select Required Fleet Type</option>
+                <option value="flatbed">Heavy Flatbed Trailer (35-45 Tons)</option>
+                <option value="boxed">Boxed Cargo Trailer (30-40 Tons)</option>
+                <option value="tanker">Bulk Liquid Tanker (45,000 Liters)</option>
+                <option value="dedicated">Dedicated Fleet Contract</option>
+            </select>
+            <select id="route" name="route"  required>
+                <option value="" disabled selected>Select Primary Route / Corridor</option>
+                <option value="north">Northern Gateway (Lagos - Abuja)</option>
+                <option value="east">Eastern Artery (Lagos - Enugu)</option>
+                <option value="west">Western Loop (Ibadan - Lagos)</option>
+                <option value="custom">Custom Interstate Route</option>
+            </select>
+            <textarea placeholder="Provide details regarding cargo type, estimated tonnage, and shipment frequency..." required></textarea>
+            <button type="submit">Submit Rate Request</button>
+        </form>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 David & Sons Logistics Ltd. All rights reserved. Industrial Haulage & Enterprise Supply Chain Solutions.</p>
+    </footer>
+
+    <script>
+        // Live Tracking Simulation script
+        function trackShipment() {
+            const inputVal = document.getElementById('shipmentInput').value.trim();
+            const resultDiv = document.getElementById('trackingResult');
+            
+            if(inputVal === "") {
+                alert("Please enter a valid Shipment ID.");
+                return;
+            }
+
+            resultDiv.style.display = "block";
+            resultDiv.innerHTML = `
+                <strong>Status: IN TRANSIT</strong><br>
+                <small>Shipment ID: ${inputVal.toUpperCase()}</small><br><hr style="border:0; border-top:1px solid #3a506b; margin:6px 0;">
+                Route: Lagos (Apapa) &rarr; Ibadan &rarr; Ilorin &rarr; <strong>Abuja (Central DC)</strong><br>
+                Truck Number: DS-402-LG | Driver: Verified & Active<br>
+                Estimated Arrival: Tomorrow, 14:00 WAT
+            `;
+        }
+
+        // Quote Form Submission simulation
+        function submitQuote(e) {
+            e.preventDefault();
+            alert("Thank you! Your corporate quote request has been transmitted successfully to the David & Sons dispatch desk. Our logistics manager will reach out to your corporate email within 2 hours.");
+            e.target.reset();
+        }
+    </script>
+
+</body>
+</html>
